@@ -1,0 +1,4 @@
+passed: I am a signed-in student
+passed: I try to reserve a supply without a pickup name
+passed: the pickup name is marked as required and empty
+passed: the status reads "Welcome, student"

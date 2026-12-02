@@ -1,0 +1,4 @@
+passed: the shop is open
+passed: I sign in with Excel account "invalid"
+passed: the status reads "Sign-in failed"
+passed: the catalog is "closed"

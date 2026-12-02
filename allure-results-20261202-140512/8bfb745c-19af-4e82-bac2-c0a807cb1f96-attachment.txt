@@ -1,0 +1,5 @@
+passed: I am a signed-in student
+passed: I search using database case "partial"
+passed: the catalog matches the stored result
+passed: I clear the product search
+passed: all three supplies are visible

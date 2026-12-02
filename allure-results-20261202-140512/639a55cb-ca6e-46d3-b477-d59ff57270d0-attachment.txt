@@ -1,0 +1,5 @@
+passed: I am a signed-in student
+passed: I search using database case "absent"
+passed: the catalog matches the stored result
+passed: I search using database case "exact"
+passed: the catalog matches the stored result

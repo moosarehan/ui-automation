@@ -1,0 +1,3 @@
+passed: I am a signed-in student
+passed: I reserve the Redis order "notebook"
+passed: the reservation identifies the product and student

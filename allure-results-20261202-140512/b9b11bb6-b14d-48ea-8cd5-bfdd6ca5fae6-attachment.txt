@@ -1,0 +1,4 @@
+passed: the shop is open
+passed: I sign in with Excel account "valid"
+passed: the status reads "Welcome, student"
+passed: the catalog is "open"

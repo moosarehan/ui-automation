@@ -1,0 +1,3 @@
+passed: I am a signed-in student
+passed: I search using database case "partial"
+passed: the catalog matches the stored result

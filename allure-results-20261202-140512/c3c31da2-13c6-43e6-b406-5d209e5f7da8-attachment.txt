@@ -1,0 +1,2 @@
+passed: I am a signed-in student
+error: I reserve the Redis order "stationery"

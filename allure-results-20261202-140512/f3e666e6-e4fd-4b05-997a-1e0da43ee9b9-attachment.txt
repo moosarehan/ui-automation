@@ -1,0 +1,5 @@
+passed: I am a signed-in student
+passed: I reserve "Graph paper" for "Ali"
+passed: the status reads "Reserved Graph paper for Ali"
+passed: I reserve "Drawing pencil" for "Sara"
+passed: the status reads "Reserved Drawing pencil for Sara"

@@ -1,0 +1,4 @@
+passed: the shop is open
+passed: I sign in with Excel account "missing username"
+passed: the sign-in "Username" is marked as required and empty
+passed: the catalog is "closed"

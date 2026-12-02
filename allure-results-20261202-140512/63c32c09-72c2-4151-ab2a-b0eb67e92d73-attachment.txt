@@ -1,0 +1,2 @@
+passed: I am a signed-in student
+passed: all three supplies are visible

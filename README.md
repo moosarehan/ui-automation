@@ -128,3 +128,48 @@ python -m http.server 8000 --bind 127.0.0.1 --directory ../campus-supply-deploym
 
 Open http://127.0.0.1:8000/app/ for the deployed shop or http://127.0.0.1:8000/ for its test report. This keeps both deliverables accessible to project members through the private repository.
 
+
+Start-Process .\app\index.html
+
+
+
+
+if (Test-Path .\allure-results) {
+    Rename-Item .\allure-results ("allure-results-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+}
+
+$env:BROWSER = "chromium"
+$env:HEADED = "1"
+python -m behave --tags="not @redis"
+
+npx.cmd --no-install allure generate .\allure-results --single-file --clean -o .\allure-report
+Start-Process .\allure-report\index.html
+
+Start-Process .\example-report\index.html
+
+
+
+
+
+
+
+cd E:\ui-automation
+git switch main
+git pull --ff-only origin main
+git switch -c codex/viva-update
+
+
+
+
+git status --short
+git add README.md
+git commit -m "Update Campus Supply documentation"
+git push -u origin codex/viva-update
+
+
+
+
+
+git switch main
+git pull --ff-only origin main
+git status -sb
