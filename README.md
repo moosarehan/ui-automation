@@ -1,6 +1,12 @@
 # Campus Supply · Web UI automation
 
-A student signs in, searches a supply catalog, and submits a pickup reservation. Five executable examples cover successful and rejected sign-in, a case-insensitive partial match, an empty result, and a reservation confirmation. Each browser runs the same Gherkin feature.
+A student signs in, searches a supply catalog, and submits a pickup reservation. The suite has 15 distinct cases. Running all 15 in Chromium, Firefox and WebKit produces 45 browser executions.
+
+| Flow | Cases | Coverage |
+| --- | ---: | --- |
+| Sign-in | 5 | Valid credentials, wrong password, unknown username, missing username, missing password |
+| Search | 6 | Partial match, no match, exact match, full catalog, clearing a search, replacing a no-match query |
+| Reservation | 4 | Two Redis-backed orders, missing pickup name, second reservation in the same session |
 
 ## Setup and first run
 
@@ -57,10 +63,10 @@ The local application makes each run independent of third-party uptime. Playwrig
 
 ### Add a case
 
-For a second rejected login, add an Excel row with id `unknown`, username `visitor` and password `demo` to `fixtures/accounts.xlsx`. Append this line to the sign-in Examples table in `features/shop.feature` and run `python -m behave --tags=@login`.
+For another rejected login, add an Excel row with id `wrong account`, username `former-student` and password `demo` to `fixtures/accounts.xlsx`. Append this line to the sign-in Examples table in `features/shop.feature` and run `python -m behave --tags=@login`.
 
 ```gherkin
-      | unknown | Sign-in failed |
+      | wrong account | Sign-in failed | closed |
 ```
 
 For a search case, add a row to the SQLite `searches(id, term, expected)` table and reference its id in the search Examples table. Use an empty expected string for zero matches. For an order, add a named object with product and student fields to `fixtures/reservations.json`, rerun the Redis seeder, and reference its key in a reservation scenario. Add a page object method and step definition when a new workflow requires a new interaction.
@@ -89,7 +95,7 @@ Track framework and workflow work in issues #1 and #2 and teammate review in #3 
 
 ## Submission evidence
 
-The [standalone example report](example-report/index.html) contains the five examples in each of three browsers. Download the HTML file and open it in a browser. The [pull-request run](https://github.com/moosarehan/ui-automation/actions/runs/44897822814) records 15 passing executions for [the reservation selector fix](https://github.com/moosarehan/ui-automation/pull/5). The private [reports branch](https://github.com/moosarehan/ui-automation/tree/reports) holds the report from the latest successful deployment.
+The [standalone example report](example-report/index.html) contains the 15 cases in each of three browsers. Download the HTML file and open it in a browser. The [pull-request run](https://github.com/moosarehan/ui-automation/actions/runs/44897822814) records 15 passing executions for [the reservation selector fix](https://github.com/moosarehan/ui-automation/pull/5). The private [reports branch](https://github.com/moosarehan/ui-automation/tree/reports) holds the report from the latest successful deployment.
 
 Docker is optional on a developer machine. If you use an existing Redis instance, skip the Compose command, set REDIS_URL to your instance, and run the seeder. To practice just login and search, skip Redis and its seeder and use the tag filter above.
 
