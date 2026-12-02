@@ -14,8 +14,8 @@ class Catalog:
         self.items = page.get_by_role("listitem")
         self.empty_message = page.get_by_text("No supplies match your search.")
 
-    # def search(self, term):
-    #     self.page.get_by_label("Search products").fill(term)
+    def search(self, term):
+        self.page.get_by_label("Search products").fill(term)
 
     def reserve(self, product, student):
         self.page.get_by_label("Product", exact=True).select_option(label=product)
